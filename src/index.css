@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-white: #FBF6EE;
+  --color-cream-50: #FAF6EE;
+  --color-cream-100: #F2EAE0;
+  --color-cream-200: #E5DBD0;
+  --color-sidebar: #1D0D0C;
+  --color-maroon-600: #93231D;
+  --color-maroon-700: #871F19;
+  --color-maroon-800: #6F1813;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F2EAE0;
+    color: #1F1411;
+  }
+
+  .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom sleek horizontal scrollbar for category chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle warm custom scrollbar for drawers/modals */
+.warm-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.warm-scroll::-webkit-scrollbar-track {
+  background: #F2EAE0;
+}
+.warm-scroll::-webkit-scrollbar-thumb {
+  background: #D8CCC0;
+  border-radius: 9999px;
+}
+.warm-scroll::-webkit-scrollbar-thumb:hover {
+  background: #B9A798;
+}
+
+/* Warm blush scrollbar for the Catering Ticket (#FEF1EA theme) */
+.ticket-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ticket-scroll::-webkit-scrollbar-track {
+  background: #F8E4D9;
+}
+.ticket-scroll::-webkit-scrollbar-thumb {
+  background: #DDBBB0;
+  border-radius: 9999px;
+}
+.ticket-scroll::-webkit-scrollbar-thumb:hover {
+  background: #C49889;
+}
+
+/* First tray selection: smooth entrance above Catering Ticket */
+@keyframes cateringBarFirstEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.95);
+    box-shadow: 0 0 0 0 rgba(140, 33, 26, 0.45);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.015);
+    box-shadow: 0 12px 28px rgba(140, 33, 26, 0.35), 0 0 0 4px rgba(140, 33, 26, 0.25);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 16px 32px rgba(29, 13, 12, 0.24), 0 0 0 0 rgba(140, 33, 26, 0);
+  }
+}
+
+/* Subsequent tray additions: crisp bump + highlight pulse */
+@keyframes cateringBarItemBump {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 16px 32px rgba(29, 13, 12, 0.24), 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+  35% {
+    transform: scale(1.022);
+    box-shadow: 0 18px 34px rgba(29, 13, 12, 0.32), 0 0 0 4px rgba(52, 211, 153, 0.35);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 16px 32px rgba(29, 13, 12, 0.24), 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes cateringAddedSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-catering-first {
+  animation: cateringBarFirstEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-catering-added {
+  animation: cateringBarItemBump 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-added-chip {
+  animation: cateringAddedSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
