@@ -153,6 +153,75 @@ function CustomerFormFields({
   );
 }
 
+function CurrentOrderSummaryCard({
+  variant = 'desktop',
+  barAnimState,
+  selectedItemsCount,
+  totalTrays,
+  subtotal,
+  addedFeedback,
+  onScrollToItems,
+}) {
+  const animClass =
+    barAnimState.mode === 'first'
+      ? variant === 'mobile'
+        ? 'animate-catering-mobile-first'
+        : 'animate-catering-first'
+      : barAnimState.mode === 'added'
+        ? 'animate-catering-added'
+        : '';
+
+  return (
+    <div
+      className={`rounded-2xl bg-[#1D0D0C] px-4 py-3 text-[#FAF3EC] ring-1 ring-[#FAF4EB]/15 ${
+        variant === 'mobile'
+          ? 'shadow-[0_12px_32px_rgba(29,13,12,0.34)]'
+          : 'shadow-lg'
+      } ${animClass}`}
+    >
+      <div>
+        <div className="flex items-center justify-between gap-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#8C211A] text-[#FAF4EB]">
+              <UtensilsCrossed className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[14px] font-bold">
+                Current Catering Order
+              </div>
+              <div className="mt-0.5 text-[12.5px] text-[#CBBAB4] tabular-nums">
+                {selectedItemsCount}{' '}
+                {selectedItemsCount === 1 ? 'Item' : 'Items'} • {totalTrays}{' '}
+                {totalTrays === 1 ? 'Tray' : 'Trays'} • Total: $
+                {subtotal.toFixed(2)}
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onScrollToItems}
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#FEF1EA] px-3 py-1.5 text-[12.5px] font-semibold text-[#1D0D0C] shadow-sm transition hover:bg-[#F9E1D5]"
+          >
+            <span>Items</span>
+            <ArrowDown className="h-3 w-3" />
+          </button>
+        </div>
+
+        {addedFeedback && (
+          <div
+            key={`chip-${variant}-${barAnimState.key}`}
+            className="animate-added-chip mt-2 flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[12px] font-semibold text-emerald-200 ring-1 ring-emerald-400/25"
+          >
+            <Plus className="h-3 w-3 shrink-0 text-emerald-300" />
+            <span className="truncate">Added: {addedFeedback.label}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function formatTraySummary(trays, cartMap) {
   const entries = trays
     .map((t) => ({ tray: t, qty: cartMap[`${t._dishId}::${t.id}`] || 0 }))
@@ -564,6 +633,13 @@ export default function CateringOrderPage({
     });
   };
 
+  const handleScrollToOrderItems = () => {
+    orderItemsRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+    });
+  };
+
   return (
     <div className="space-y-5">
       {/* Page Header Row */}
@@ -600,17 +676,17 @@ export default function CateringOrderPage({
           <section className="rounded-2xl border border-[#E2D7CA] bg-[#FBF6EE] p-4 shadow-[0_1px_3px_rgba(31,20,17,0.03)] space-y-3.5">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
               {/* Kitchen Location */}
-              <div className="md:col-span-4">
+              <div className="md:col-span-5">
                 <div className="mb-1 text-[11px] font-bold tracking-[0.09em] text-[#7D6C66] uppercase">
                   Kitchen Location
                 </div>
                 <div className="relative">
-                  <Store className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8C211A]" />
+                  <Store className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8C211A]" />
                   <select
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     aria-label="Kitchen location"
-                    className="h-10 w-full appearance-none rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-7 pl-8.5 text-[13.5px] font-semibold text-[#2A1C18] transition hover:border-[#D4C5B6] focus:border-[#8C211A] focus:outline-none"
+                    className="h-10 w-full appearance-none rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-6 pl-8 text-[13px] font-semibold text-[#2A1C18] transition hover:border-[#D4C5B6] focus:border-[#8C211A] focus:outline-none"
                   >
                     {CATERING_LOCATIONS.map((loc) => (
                       <option key={loc} value={loc}>
@@ -618,12 +694,12 @@ export default function CateringOrderPage({
                       </option>
                     ))}
                   </select>
-                  <ChevronsUpDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8A7872]" />
+                  <ChevronsUpDown className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A7872]" />
                 </div>
               </div>
 
               {/* Search Catering Catalog */}
-              <div className="md:col-span-5">
+              <div className="md:col-span-4">
                 <div className="mb-1 text-[11px] font-bold tracking-[0.09em] text-[#7D6C66] uppercase">
                   Search Catering Catalog
                 </div>
@@ -634,8 +710,8 @@ export default function CateringOrderPage({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search dishes, spices, portions..."
-                    className="h-10 w-full rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-12 pl-9 text-[13.5px] text-[#221512] placeholder-[#8E7D77] transition focus:border-[#8C211A] focus:bg-[#FBF6EE] focus:outline-none"
+                    placeholder="Search dishes, spices..."
+                    className="h-10 w-full rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-11 pl-9 text-[13px] text-[#221512] placeholder-[#8E7D77] transition focus:border-[#8C211A] focus:bg-[#FBF6EE] focus:outline-none"
                   />
                   {searchQuery ? (
                     <button
@@ -664,7 +740,7 @@ export default function CateringOrderPage({
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
                     aria-label="Filter by category"
-                    className="h-10 w-full appearance-none rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-8 pl-3 text-[13.5px] font-medium text-[#2A1C18] transition hover:border-[#D4C5B6] focus:border-[#8C211A] focus:outline-none"
+                    className="h-10 w-full appearance-none rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-7 pl-3 text-[13px] font-medium text-[#2A1C18] transition hover:border-[#D4C5B6] focus:border-[#8C211A] focus:outline-none"
                   >
                     {categoriesWithCounts.map((cat) => (
                       <option key={cat.id} value={cat.name}>
@@ -724,12 +800,7 @@ export default function CateringOrderPage({
                       {inOrderSummary ? (
                         <button
                           type="button"
-                          onClick={() =>
-                            orderItemsRef.current?.scrollIntoView({
-                              behavior: 'smooth',
-                              block: 'nearest',
-                            })
-                          }
+                          onClick={handleScrollToOrderItems}
                           className="inline-flex items-center gap-1.5 rounded-xl bg-[#8C211A] px-3.5 py-2 text-[13px] font-semibold text-[#FAF4EB] shadow-sm transition hover:bg-[#761913]"
                         >
                           <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -838,65 +909,37 @@ export default function CateringOrderPage({
               </div>
             )}
           </div>
+
+          {totalTrays > 0 && (
+            <div className="sticky bottom-3 z-20 xl:hidden">
+              <CurrentOrderSummaryCard
+                key={`mobile-bar-${barAnimState.mode || 'steady'}-${barAnimState.key}`}
+                variant="mobile"
+                barAnimState={barAnimState}
+                selectedItemsCount={selectedItems.length}
+                totalTrays={totalTrays}
+                subtotal={subtotal}
+                addedFeedback={addedFeedback}
+                onScrollToItems={handleScrollToOrderItems}
+              />
+            </div>
+          )}
         </div>
 
-        {/* RIGHT COLUMN: Current Catering Order Bar (Above) + Independent Scrollable Catering Ticket */}
+        {/* RIGHT COLUMN: Current Catering Order Bar (Desktop) + Independent Scrollable Catering Ticket */}
         <div className="flex flex-col gap-3 xl:sticky xl:top-[78px] xl:col-span-4 xl:h-[calc(100vh-100px)]">
           {totalTrays > 0 && (
-            <div
-              key={`bar-${barAnimState.mode || 'steady'}-${barAnimState.key}`}
-              className={`shrink-0 rounded-2xl bg-[#1D0D0C] px-4 py-3 text-[#FAF3EC] shadow-lg ring-1 ring-[#FAF4EB]/10 ${
-                barAnimState.mode === 'first'
-                  ? 'animate-catering-first'
-                  : barAnimState.mode === 'added'
-                    ? 'animate-catering-added'
-                    : ''
-              } ${deEmphasizedClass}`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2.5">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#8C211A] text-[#FAF4EB]">
-                      <UtensilsCrossed className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[14px] font-bold">
-                        Current Catering Order
-                      </div>
-                      <div className="mt-0.5 text-[12.5px] text-[#CBBAB4] tabular-nums">
-                        {selectedItems.length}{' '}
-                        {selectedItems.length === 1 ? 'Item' : 'Items'} • {totalTrays}{' '}
-                        {totalTrays === 1 ? 'Tray' : 'Trays'} • Total: $
-                        {subtotal.toFixed(2)}
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      orderItemsRef.current?.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center',
-                      })
-                    }
-                    className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#FEF1EA] px-3 py-1.5 text-[12.5px] font-semibold text-[#1D0D0C] shadow-sm transition hover:bg-[#F9E1D5]"
-                  >
-                    <span>Items</span>
-                    <ArrowDown className="h-3 w-3" />
-                  </button>
-                </div>
-
-                {addedFeedback && (
-                  <div
-                    key={`chip-${barAnimState.key}`}
-                    className="animate-added-chip mt-2 flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-2.5 py-1 text-[12px] font-semibold text-emerald-200 ring-1 ring-emerald-400/25"
-                  >
-                    <Plus className="h-3 w-3 shrink-0 text-emerald-300" />
-                    <span className="truncate">Added: {addedFeedback.label}</span>
-                  </div>
-                )}
-              </div>
+            <div className={`hidden shrink-0 xl:block ${deEmphasizedClass}`}>
+              <CurrentOrderSummaryCard
+                key={`desktop-bar-${barAnimState.mode || 'steady'}-${barAnimState.key}`}
+                variant="desktop"
+                barAnimState={barAnimState}
+                selectedItemsCount={selectedItems.length}
+                totalTrays={totalTrays}
+                subtotal={subtotal}
+                addedFeedback={addedFeedback}
+                onScrollToItems={handleScrollToOrderItems}
+              />
             </div>
           )}
 
@@ -1299,7 +1342,7 @@ export default function CateringOrderPage({
               />
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="mb-1 block text-[11.5px] font-medium text-[#73564E]">
                   Event Date *
@@ -1308,7 +1351,7 @@ export default function CateringOrderPage({
                   type="date"
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="h-9 w-full rounded-xl border border-[#E3C2B2] bg-[#F6DFD3] px-1.5 text-[12px] font-medium text-[#1D120F] transition focus:border-[#8C211A] focus:bg-[#FEF1EA] focus:outline-none"
+                  className="h-9 w-full rounded-xl border border-[#E3C2B2] bg-[#F6DFD3] px-2 text-[12px] font-medium text-[#1D120F] transition focus:border-[#8C211A] focus:bg-[#FEF1EA] focus:outline-none"
                 />
               </div>
               <div>
@@ -1319,10 +1362,10 @@ export default function CateringOrderPage({
                   type="time"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="h-9 w-full rounded-xl border border-[#E3C2B2] bg-[#F6DFD3] px-1.5 text-[12px] font-medium text-[#1D120F] transition focus:border-[#8C211A] focus:bg-[#FEF1EA] focus:outline-none"
+                  className="h-9 w-full rounded-xl border border-[#E3C2B2] bg-[#F6DFD3] px-2 text-[12px] font-medium text-[#1D120F] transition focus:border-[#8C211A] focus:bg-[#FEF1EA] focus:outline-none"
                 />
               </div>
-              <div>
+              <div className="col-span-2">
                 <label className="mb-1 block text-[11.5px] font-medium text-[#73564E]">
                   Guests *
                 </label>
@@ -1426,7 +1469,7 @@ export default function CateringOrderPage({
           {/* 04 ORDER ITEMS */}
           <div
             ref={orderItemsRef}
-            className={`rounded-xl border border-[#E5C3B3] bg-[#FEF1EA] p-3.5 space-y-2.5 shadow-[0_1px_3px_rgba(140,33,26,0.05)] ${deEmphasizedClass}`}
+            className={`scroll-mt-24 rounded-xl border border-[#E5C3B3] bg-[#FEF1EA] p-3.5 space-y-2.5 shadow-[0_1px_3px_rgba(140,33,26,0.05)] ${deEmphasizedClass}`}
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-[12px] font-bold tracking-wider text-[#1D120F] uppercase">

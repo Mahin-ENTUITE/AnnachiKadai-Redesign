@@ -69,13 +69,13 @@ export default function Sidebar({ activeNav, onSelectNav, mobileOpen, onCloseMob
       </div>
 
       {/* Navigation Sections */}
-      <nav className="warm-scroll flex-1 overflow-y-auto px-3.5 py-2 space-y-6">
+      <nav className="warm-scroll flex-1 overflow-y-auto px-3.5 py-2 space-y-4">
         {NAV_SECTIONS.map((section) => (
           <div key={section.label}>
-            <div className="mb-2 px-2.5 text-[11px] font-semibold tracking-[0.12em] text-[#8A706B] uppercase">
+            <div className="mb-1.5 px-2.5 text-[11px] font-semibold tracking-[0.12em] text-[#8A706B] uppercase">
               {section.label}
             </div>
-            <ul className="space-y-1">
+            <ul className="space-y-0.5">
               {section.items.map((item) => {
                 const Icon = ICON_MAP[item.icon];
                 const hasChildren = Array.isArray(item.children) && item.children.length > 0;
@@ -91,7 +91,7 @@ export default function Sidebar({ activeNav, onSelectNav, mobileOpen, onCloseMob
                         type="button"
                         onClick={() => toggleGroup(item)}
                         aria-expanded={isExpanded}
-                        className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[14.5px] font-medium transition-all ${
+                        className={`group flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[14.5px] font-medium transition-all ${
                           isBranchActive
                             ? 'bg-white/[0.08] font-semibold text-[#FAF3EC]'
                             : 'text-[#D6C7C2] hover:bg-white/[0.06] hover:text-[#FAF4EB]'
@@ -127,7 +127,7 @@ export default function Sidebar({ activeNav, onSelectNav, mobileOpen, onCloseMob
                                     onSelectNav(sub.id);
                                     if (onCloseMobile) onCloseMobile();
                                   }}
-                                  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[14px] transition-all ${
+                                  className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-[14px] transition-all ${
                                     subActive
                                       ? 'bg-gradient-to-r from-[#99251E] to-[#861E18] font-semibold text-[#FAF4EB] shadow-[0_3px_10px_rgba(147,35,29,0.42)]'
                                       : 'text-[#CBBAB4] hover:bg-white/[0.06] hover:text-[#FAF4EB]'
@@ -157,7 +157,7 @@ export default function Sidebar({ activeNav, onSelectNav, mobileOpen, onCloseMob
                         onSelectNav(item.id);
                         if (onCloseMobile) onCloseMobile();
                       }}
-                      className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14.5px] font-medium transition-all ${
+                      className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[14.5px] font-medium transition-all ${
                         isActive
                           ? 'bg-gradient-to-r from-[#99251E] to-[#861E18] font-semibold text-[#FAF4EB] shadow-[0_3px_12px_rgba(147,35,29,0.45)]'
                           : 'text-[#D6C7C2] hover:bg-white/[0.06] hover:text-[#FAF4EB]'

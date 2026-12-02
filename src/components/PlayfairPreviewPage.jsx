@@ -32,7 +32,6 @@ const SAMPLE_METRICS = [
 
 const SAMPLE_DISHES = [
   {
-    code: 'NVS-014',
     name: 'Chettinad Chicken 65',
     description: 'Marinated overnight in crushed peppercorns, Guntur red chilies & curry leaves.',
     category: 'Non-Veg Starters',
@@ -41,7 +40,6 @@ const SAMPLE_DISHES = [
     status: 'Active',
   },
   {
-    code: 'BIR-002',
     name: 'Dindigul Mutton Biryani',
     description: 'Short grain Seeraga Samba rice slow dum-cooked with tender goat cuts.',
     category: 'Biryani & Pulao',
@@ -50,7 +48,6 @@ const SAMPLE_DISHES = [
     status: 'Active',
   },
   {
-    code: 'CHY-009',
     name: 'Paneer Tikka Makhani',
     description: 'Tandoor charred cottage cheese cubes folded in cashew-tomato satin gravy.',
     category: 'Chettinad Curries',
@@ -73,7 +70,7 @@ export default function PlayfairPreviewPage({ onOpenMenu }) {
   const visibleDishes = SAMPLE_DISHES.filter((dish) => {
     const q = sampleSearch.trim().toLowerCase();
     if (!q) return true;
-    return `${dish.name} ${dish.category} ${dish.code}`.toLowerCase().includes(q);
+    return `${dish.name} ${dish.category}`.toLowerCase().includes(q);
   });
 
   return (
@@ -182,14 +179,9 @@ export default function PlayfairPreviewPage({ onOpenMenu }) {
               </thead>
               <tbody className="divide-y divide-[#EFE9E2] text-[12.5px]">
                 {visibleDishes.map((dish) => (
-                  <tr key={dish.code} className="transition hover:bg-[#F7F0E7]">
+                  <tr key={dish.name} className="transition hover:bg-[#F7F0E7]">
                     <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-md bg-[#F3ECE2] px-1.5 py-0.5 text-[10.5px] font-semibold text-[#7D6C66]">
-                          {dish.code}
-                        </span>
-                        <span className="font-bold text-[#1D120F]">{dish.name}</span>
-                      </div>
+                      <div className="font-bold text-[#1D120F]">{dish.name}</div>
                       <p className="mt-1 text-[11.5px] leading-snug text-[#6E5D57]">
                         {dish.description}
                       </p>

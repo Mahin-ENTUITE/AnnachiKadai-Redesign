@@ -121,7 +121,7 @@ export default function App() {
         return false;
       }
       if (q) {
-        const haystack = `${dish.name} ${dish.code} ${dish.subtitle} ${dish.section} ${dish.ingredients}`.toLowerCase();
+        const haystack = `${dish.name} ${dish.subtitle} ${dish.section} ${dish.ingredients}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
@@ -230,11 +230,11 @@ export default function App() {
         showToast(
           nextActive
             ? `"${d.name}" restored to Active on Menu`
-            : `"${d.name}" marked Hidden (Sold Out)`
+            : `"${d.name}" marked Out of Stock`
         );
         return {
           ...d,
-          status: nextActive ? 'Active on Menu' : 'Hidden (Sold Out)',
+          status: nextActive ? 'Active on Menu' : 'Out of Stock',
           outOfStock: !nextActive,
         };
       })
@@ -245,7 +245,6 @@ export default function App() {
     const copy = {
       ...dish,
       id: `dish-${Date.now()}`,
-      code: `${dish.code}-CP`,
       name: `${dish.name} (Copy)`,
     };
     setDishes((prev) => [copy, ...prev]);
@@ -437,7 +436,6 @@ export default function App() {
 
   const handleExportCsv = () => {
     const headers = [
-      'Code',
       'Dish Name',
       'Subtitle',
       'Section',
@@ -447,7 +445,6 @@ export default function App() {
       'Catalog State',
     ];
     const rows = filteredDishes.map((d) => [
-      d.code,
       `"${d.name.replace(/"/g, '""')}"`,
       `"${d.subtitle.replace(/"/g, '""')}"`,
       `"${d.section}"`,
@@ -542,7 +539,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setCategoriesModalOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#DFD5CA] bg-[#F5EFE8] px-4 py-2.5 text-[14px] font-semibold text-[#2C1E1B] shadow-[0_1px_2px_rgba(31,20,17,0.03)] transition hover:bg-[#ECE3D8]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#DFD5CA] bg-[#F5EFE8] px-4 py-2.5 text-[14px] font-semibold text-[#2C1E1B] shadow-[0_1px_2px_rgba(31,20,17,0.03)] transition hover:bg-[#ECE3D8] sm:flex-initial"
                   >
                     <FolderTree className="h-4 w-4 text-[#6B5A53]" />
                     <span>Manage Categories ({categories.length})</span>
@@ -554,7 +551,7 @@ export default function App() {
                       setEditingDish(null);
                       setDishModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#8C211A] px-4 py-2.5 text-[14px] font-semibold text-[#FAF4EB] shadow-[0_3px_10px_rgba(140,33,26,0.28)] transition hover:bg-[#761913]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#8C211A] px-4 py-2.5 text-[14px] font-semibold text-[#FAF4EB] shadow-[0_3px_10px_rgba(140,33,26,0.28)] transition hover:bg-[#761913] sm:flex-initial"
                   >
                     <PlusCircle className="h-4 w-4" />
                     <span>Add Dish</span>
@@ -737,7 +734,7 @@ export default function App() {
       <ConfirmDeleteModal
         isOpen={Boolean(dishToDelete)}
         title={`Remove "${dishToDelete?.name}"?`}
-        message={`Are you sure you want to remove "${dishToDelete?.name}" (${dishToDelete?.code}) from the dish catalog?`}
+        message={`Are you sure you want to remove "${dishToDelete?.name}" from the dish catalog?`}
         detail={
           dishToDelete
             ? `Section: ${dishToDelete.section} • Base Price: $${Number(

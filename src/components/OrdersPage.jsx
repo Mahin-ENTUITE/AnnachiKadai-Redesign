@@ -10,10 +10,6 @@ import {
   RotateCcw,
   X,
   Plus,
-  ChevronsLeft,
-  ChevronLeft,
-  ChevronRight,
-  ChevronsRight,
   Lock,
   CheckCircle2,
   ClipboardList,
@@ -27,65 +23,74 @@ import {
   ORDER_CARD_OPTIONS,
   ORDER_BRANCH_OPTIONS,
 } from '../data/ordersData';
+import TablePagination from './TablePagination';
 
-function getPageNumbers(currentPage, totalPages) {
-  if (totalPages <= 5) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
-  }
-  if (currentPage <= 3) {
-    return [1, 2, 3, '...', totalPages];
-  }
-  if (currentPage >= totalPages - 2) {
-    return [1, '...', totalPages - 2, totalPages - 1, totalPages];
-  }
-  return [1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages];
+function getInitials(name = '') {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'AK';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function StatusBadge({ status }) {
+function StatusBadge({ status, compact = false }) {
+  const paddingClass = compact ? 'px-2.5 py-0.5 text-[11.5px]' : 'px-3 py-1 text-[12.5px]';
   if (status === 'Confirmed') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8F5E5] px-3 py-1 text-[12.5px] font-semibold text-[#116944]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+      <span
+        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#D8F5E5] font-semibold text-[#116944] ${paddingClass}`}
+      >
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A]" />
         Confirmed
       </span>
     );
   }
   if (status === 'Withdrawn') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE4E6] px-3 py-1 text-[12.5px] font-semibold text-[#A11D2E]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
+      <span
+        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FCE4E6] font-semibold text-[#A11D2E] ${paddingClass}`}
+      >
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" />
         Withdrawn
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFEAE4] px-3 py-1 text-[12.5px] font-semibold text-[#5C4D48]">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#8E7D77]" />
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EFEAE4] font-semibold text-[#5C4D48] ${paddingClass}`}
+    >
+      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8E7D77]" />
       Draft
     </span>
   );
 }
 
-function PaymentBadge({ paymentStatus }) {
+function PaymentBadge({ paymentStatus, compact = false }) {
+  const sizeClass = compact ? 'px-2.5 py-0.5 text-[11.5px]' : 'px-2.5 py-0.5 text-[12.5px]';
   if (paymentStatus === 'Paid') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D8F5E5] px-2.5 py-0.5 text-[12.5px] font-semibold text-[#116944]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
+      <span
+        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#D8F5E5] font-semibold text-[#116944] ${sizeClass}`}
+      >
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A]" />
         Paid
       </span>
     );
   }
   if (paymentStatus === 'Unpaid') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCE4E6] px-2.5 py-0.5 text-[12.5px] font-semibold text-[#A11D2E]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
+      <span
+        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FCE4E6] font-semibold text-[#A11D2E] ${sizeClass}`}
+      >
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#DC2626]" />
         Unpaid
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFEAE4] px-2.5 py-0.5 text-[12.5px] font-semibold text-[#5C4D48]">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#8E7D77]" />
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EFEAE4] font-semibold text-[#5C4D48] ${sizeClass}`}
+    >
+      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8E7D77]" />
       Not billed
     </span>
   );
@@ -410,7 +415,6 @@ export default function OrdersPage({
 
   const totalPages = Math.max(1, Math.ceil(filteredOrders.length / pageSize));
   const safeCurrentPage = Math.min(currentPage, totalPages);
-  const pages = getPageNumbers(safeCurrentPage, totalPages);
   const paginatedOrders = useMemo(() => {
     const start = (safeCurrentPage - 1) * pageSize;
     return filteredOrders.slice(start, start + pageSize);
@@ -669,12 +673,12 @@ export default function OrdersPage({
         {/* Active Filter Summary Bar */}
         <div className="flex flex-col gap-3 rounded-xl border border-[#EDE5DC] bg-[#F3ECE2] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-2 text-[13px]">
-            <div className="flex items-center gap-1.5 text-[#33231F]">
-              <Filter className="h-3.5 w-3.5 text-[#7A6963]" />
-              <span className="font-semibold">
+            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[#33231F]">
+              <Filter className="h-3.5 w-3.5 shrink-0 text-[#7A6963]" />
+              <span className="font-semibold whitespace-nowrap">
                 Showing {filteredOrders.length} orders
               </span>
-              <span className="text-[#7E6D67]">
+              <span className="text-[#7E6D67] whitespace-nowrap">
                 (Filtered from {orders.length} total)
               </span>
             </div>
@@ -785,8 +789,166 @@ export default function OrdersPage({
         </div>
       </section>
 
-      {/* Orders Table Card (Aligned with Menu DishTable) */}
-      <div className="overflow-hidden rounded-2xl border border-[#E2D7CA] bg-[#FBF6EE] shadow-[0_1px_3px_rgba(31,20,17,0.03)]">
+      {/* MOBILE & TABLET ORDERS CARD VIEW (< xl) */}
+      <div className="space-y-3.5 xl:hidden">
+        <div className="flex items-center justify-between gap-2 px-0.5">
+          <div className="text-[13px] font-medium text-[#6E5D57]">
+            <span className="font-bold tabular-nums text-[#1F1411]">
+              {filteredOrders.length}
+            </span>{' '}
+            {filteredOrders.length === 1 ? 'order' : 'orders'} matched
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setSortDesc((p) => !p)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5DCD2] bg-[#FBF6EE] px-3 py-1.5 text-[12.5px] font-semibold text-[#2B1D1A] shadow-[0_1px_2px_rgba(31,20,17,0.03)] transition hover:border-[#8C211A] hover:text-[#8C211A]"
+          >
+            {sortDesc ? (
+              <ArrowDown className="h-3.5 w-3.5 text-[#8C211A]" />
+            ) : (
+              <ArrowUp className="h-3.5 w-3.5 text-[#8C211A]" />
+            )}
+            <span>Taken: {sortDesc ? 'Newest' : 'Oldest'}</span>
+          </button>
+        </div>
+
+        {paginatedOrders.length === 0 ? (
+          <div className="rounded-2xl border border-[#E2D7CA] bg-[#FBF6EE] px-5 py-12 text-center shadow-[0_1px_3px_rgba(31,20,17,0.03)]">
+            <div className="mx-auto max-w-sm space-y-1.5">
+              <div className="font-display text-lg font-bold text-[#2B1D1A]">
+                No orders match these filters
+              </div>
+              <p className="text-[13.5px] text-[#7D6C66]">
+                Adjust the status, card, branch, or search filter to view matching kitchen orders.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            {paginatedOrders.map((order) => (
+              <article
+                key={order.id}
+                className="flex flex-col justify-between gap-3.5 rounded-2xl border border-[#E2D7CA] bg-[#FBF6EE] p-4 shadow-[0_1px_3px_rgba(31,20,17,0.03)]"
+              >
+                {/* Row 1: Order ID Pill & Status / Payment Pills */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedOrderId(order.id)}
+                    className="inline-flex items-center rounded-lg border border-[#E5DCD2] bg-[#F3ECE2] px-2.5 py-1 font-mono text-[12px] font-bold text-[#8C211A] transition hover:border-[#8C211A]"
+                  >
+                    {order.id}
+                  </button>
+
+                  <div className="flex flex-wrap items-center justify-end gap-1.5">
+                    <StatusBadge status={order.status} compact />
+                    <PaymentBadge paymentStatus={order.paymentStatus} compact />
+                  </div>
+                </div>
+
+                {/* Row 2: Customer Initials Avatar, Name, Card Subtitle & Open Button */}
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedOrderId(order.id)}
+                    aria-label={`Inspect order ${order.id}`}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E5DCD2] bg-[#F3ECE2] text-[13.5px] font-bold text-[#8C211A] transition hover:border-[#8C211A]"
+                  >
+                    {getInitials(order.customer)}
+                  </button>
+
+                  <div className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedOrderId(order.id)}
+                      className="block w-full truncate text-left text-[15px] font-bold text-[#1F1411] hover:text-[#8C211A]"
+                    >
+                      {order.customer}
+                    </button>
+                    <div className="mt-0.5 truncate text-[12.5px] text-[#7D6C66]">
+                      {order.card} • {order.brand}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedOrderId(order.id)}
+                    aria-label={`Open ${order.id}`}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E5DCD2] bg-[#F3ECE2] text-[#5C4D48] transition hover:border-[#8C211A] hover:text-[#8C211A]"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                  </button>
+                </div>
+
+                {/* Row 3: Key Order Details 2-Column Grid */}
+                <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[#EFE9E2] pt-3">
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold tracking-[0.06em] text-[#8E7B74] uppercase">
+                      Branch
+                    </div>
+                    <div className="mt-0.5 truncate text-[13.5px] font-semibold text-[#1F1411]">
+                      {order.branch}
+                    </div>
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold tracking-[0.06em] text-[#8E7B74] uppercase">
+                      Ordered Items
+                    </div>
+                    <div className="mt-0.5 truncate text-[13.5px] font-semibold text-[#1F1411] tabular-nums">
+                      {order.orderedItems}{' '}
+                      {order.orderedItems === 1 ? 'Item' : 'Items'}
+                    </div>
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold tracking-[0.06em] text-[#8E7B74] uppercase">
+                      Taken Date
+                    </div>
+                    <div className="mt-0.5 truncate text-[13px] font-medium text-[#352622]">
+                      {order.takenLabel}
+                    </div>
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold tracking-[0.06em] text-[#8E7B74] uppercase">
+                      Subtotal
+                    </div>
+                    <div className="mt-0.5 text-[14px] font-bold tabular-nums text-[#1D120F]">
+                      ${Number(order.subtotal).toFixed(2)}
+                    </div>
+                    {order.paymentStatus === 'Paid' && order.paidBy && (
+                      <div className="truncate text-[11.5px] text-[#7D6C66]">
+                        by {order.paidBy}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <TablePagination
+          variant="mobile"
+          currentPage={safeCurrentPage}
+          pageSize={pageSize}
+          totalFilteredCount={filteredOrders.length}
+          totalOverallCount={orders.length}
+          entityLabel="orders"
+          summarySuffix="in history"
+          selectAriaLabel="Orders per page"
+          onPageChange={setCurrentPage}
+          onPageSizeChange={(nextSize) => {
+            setPageSize(nextSize);
+            setCurrentPage(1);
+          }}
+        />
+      </div>
+
+      {/* DESKTOP ORDERS TABLE VIEW (xl+) */}
+      <div className="hidden overflow-hidden rounded-2xl border border-[#E2D7CA] bg-[#FBF6EE] shadow-[0_1px_3px_rgba(31,20,17,0.03)] xl:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] border-collapse text-left">
             <thead>
@@ -843,7 +1005,7 @@ export default function OrdersPage({
                       <button
                         type="button"
                         onClick={() => setSelectedOrderId(order.id)}
-                        className="font-semibold text-[#8C211A] underline-offset-2 hover:underline"
+                        className="whitespace-nowrap font-semibold text-[#8C211A] underline-offset-2 hover:underline"
                       >
                         {order.id}
                       </button>
@@ -921,94 +1083,21 @@ export default function OrdersPage({
           </table>
         </div>
 
-        {/* Pagination Footer */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#EFE9E2] bg-[#FBF6EE] px-5 py-3.5 sm:flex-row">
-          <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#6E5D57]">
-            <span>Showing</span>
-            <select
-              value={pageSize}
-              onChange={(e) => {
-                setPageSize(Number(e.target.value));
-                setCurrentPage(1);
-              }}
-              aria-label="Orders per page"
-              className="h-8 rounded-lg border border-[#E3D9CE] bg-[#F3ECE2] px-2.5 text-[13px] font-semibold text-[#231512] focus:border-[#8C211A] focus:outline-none"
-            >
-              <option value={10}>10 per page</option>
-              <option value={25}>25 per page</option>
-              <option value={50}>50 per page</option>
-            </select>
-            <span>
-              of {filteredOrders.length} Total Orders
-              {filteredOrders.length !== orders.length
-                ? ` (${orders.length} in history)`
-                : ''}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5 text-[13px]">
-            <button
-              type="button"
-              disabled={safeCurrentPage === 1}
-              onClick={() => setCurrentPage(1)}
-              aria-label="First page"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6DDD3] bg-[#F3ECE2] text-[#7D6C66] transition hover:bg-[#EFE7DF] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <ChevronsLeft className="h-3.5 w-3.5" />
-            </button>
-
-            <button
-              type="button"
-              disabled={safeCurrentPage === 1}
-              onClick={() => setCurrentPage(safeCurrentPage - 1)}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E6DDD3] bg-[#F3ECE2] px-2.5 font-medium text-[#5E4E48] transition hover:bg-[#EFE7DF] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <ChevronLeft className="h-3.5 w-3.5" />
-              <span>Previous</span>
-            </button>
-
-            {pages.map((p, idx) =>
-              p === '...' ? (
-                <span key={`dots-${idx}`} className="px-1.5 text-[#8E7D77]">
-                  ...
-                </span>
-              ) : (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => setCurrentPage(p)}
-                  className={`flex h-8 min-w-[32px] items-center justify-center rounded-lg px-2 font-semibold transition ${
-                    safeCurrentPage === p
-                      ? 'bg-[#8C211A] text-[#FAF4EB] shadow-sm'
-                      : 'border border-transparent text-[#463833] hover:bg-[#F2EAE0]'
-                  }`}
-                >
-                  {p}
-                </button>
-              )
-            )}
-
-            <button
-              type="button"
-              disabled={safeCurrentPage === totalPages}
-              onClick={() => setCurrentPage(safeCurrentPage + 1)}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E6DDD3] bg-[#FBF6EE] px-2.5 font-semibold text-[#2B1D1A] transition hover:bg-[#F4ECE3] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <span>Next</span>
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
-
-            <button
-              type="button"
-              disabled={safeCurrentPage === totalPages}
-              onClick={() => setCurrentPage(totalPages)}
-              aria-label="Last page"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6DDD3] bg-[#FBF6EE] text-[#5E4E48] transition hover:bg-[#F4ECE3] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <ChevronsRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
+        <TablePagination
+          variant="desktop"
+          currentPage={safeCurrentPage}
+          pageSize={pageSize}
+          totalFilteredCount={filteredOrders.length}
+          totalOverallCount={orders.length}
+          entityLabel="orders"
+          summarySuffix="in history"
+          selectAriaLabel="Orders per page"
+          onPageChange={setCurrentPage}
+          onPageSizeChange={(nextSize) => {
+            setPageSize(nextSize);
+            setCurrentPage(1);
+          }}
+        />
       </div>
 
       {/* Order Detail Modal */}

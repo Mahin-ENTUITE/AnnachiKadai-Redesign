@@ -136,7 +136,7 @@ export default function FilterPanel({
   return (
     <section className="rounded-2xl border border-[#E2D7CA] bg-[#FBF6EE] p-4 shadow-[0_1px_3px_rgba(31,20,17,0.03)] space-y-3.5">
       {/* Row 1: Search, Menu Select, Channel Select, Visible Toggle */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8C7A74]" />
           <input
@@ -144,7 +144,7 @@ export default function FilterPanel({
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search dish name, code (e.g. SOU-01), or ingredient..."
+            placeholder="Search dish name, section, or ingredient..."
             className="h-10 w-full rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-10 pl-10 text-[14px] text-[#221512] placeholder-[#8E7D77] transition focus:border-[#93231D] focus:bg-[#FBF6EE] focus:outline-none"
           />
           {searchQuery ? (
@@ -166,15 +166,15 @@ export default function FilterPanel({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
           {/* Dining Menu select */}
-          <div className="relative">
-            <BookOpen className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8C211A]" />
+          <div className="relative min-w-0">
+            <BookOpen className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8C211A] sm:left-3" />
             <select
               value={menuType}
               onChange={(e) => onMenuTypeChange(e.target.value)}
               aria-label="Filter by menu type"
-              className="h-10 appearance-none rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-8 pl-8.5 text-[13.5px] font-semibold text-[#2A1C18] transition hover:border-[#D4C5B6] focus:border-[#93231D] focus:outline-none"
+              className="h-10 w-full appearance-none rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-6 pl-8 text-[13px] font-semibold text-[#2A1C18] transition hover:border-[#D4C5B6] focus:border-[#93231D] focus:outline-none sm:w-auto sm:pr-8 sm:pl-8.5 sm:text-[13.5px]"
             >
               {MENU_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -182,17 +182,17 @@ export default function FilterPanel({
                 </option>
               ))}
             </select>
-            <ChevronsUpDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8A7872]" />
+            <ChevronsUpDown className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A7872] sm:right-2.5" />
           </div>
 
           {/* Channel select */}
-          <div className="relative">
-            <Store className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8C211A]" />
+          <div className="relative min-w-0">
+            <Store className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8C211A] sm:left-3" />
             <select
               value={channel}
               onChange={(e) => onChannelChange(e.target.value)}
               aria-label="Filter by sales channel"
-              className="h-10 appearance-none rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-8 pl-8.5 text-[13.5px] font-semibold text-[#2A1C18] transition hover:border-[#D4C5B6] focus:border-[#93231D] focus:outline-none"
+              className="h-10 w-full appearance-none rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] pr-6 pl-8 text-[13px] font-semibold text-[#2A1C18] transition hover:border-[#D4C5B6] focus:border-[#93231D] focus:outline-none sm:w-auto sm:pr-8 sm:pl-8.5 sm:text-[13.5px]"
             >
               {CHANNEL_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -200,7 +200,7 @@ export default function FilterPanel({
                 </option>
               ))}
             </select>
-            <ChevronsUpDown className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#8A7872]" />
+            <ChevronsUpDown className="pointer-events-none absolute top-1/2 right-2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A7872] sm:right-2.5" />
           </div>
 
           {/* Vertical divider */}
@@ -212,7 +212,7 @@ export default function FilterPanel({
             role="switch"
             aria-checked={visibleOnly}
             onClick={() => onVisibleOnlyChange(!visibleOnly)}
-            className="flex items-center gap-2.5 pr-1 text-left"
+            className="col-span-2 flex items-center gap-2.5 pr-1 text-left sm:col-span-1"
           >
             <span
               className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
@@ -237,102 +237,105 @@ export default function FilterPanel({
         </div>
       </div>
 
-      {/* Row 2: Horizontal Category Pill Strip + All 21 Categories + Category Multi-select */}
-      <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
-        <button
-          type="button"
-          onClick={() => scrollCategories(-1)}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] text-[#6D5D56] transition hover:bg-[#F1E9E0]"
-          aria-label="Scroll categories left"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-
-        <div
-          ref={scrollRef}
-          className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto py-0.5"
-        >
+      {/* Row 2: Horizontal Category Pill Strip (hidden on mobile) + Categories Dropdown & Multi-select */}
+      <div className="flex flex-wrap items-center justify-between gap-2 md:flex-nowrap">
+        <div className="hidden min-w-0 flex-1 items-center gap-2 md:flex">
           <button
             type="button"
-            onClick={onClearCategories}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-1.5 text-[13.5px] font-medium transition ${
-              isAllItemsActive
-                ? 'bg-[#8C211A] text-[#FAF4EB] shadow-sm'
-                : 'border border-[#E6DDD3] bg-[#F3ECE2] text-[#352622] hover:bg-[#F3ECE4]'
-            }`}
+            onClick={() => scrollCategories(-1)}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] text-[#6D5D56] transition hover:bg-[#F1E9E0]"
+            aria-label="Scroll categories left"
           >
-            <span>All Items</span>
-            <span
-              className={`rounded-md px-1.5 py-0.5 text-[12px] font-semibold ${
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div
+            ref={scrollRef}
+            className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto py-0.5"
+          >
+            <button
+              type="button"
+              onClick={onClearCategories}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-1.5 text-[13.5px] font-medium transition ${
                 isAllItemsActive
-                  ? 'bg-black/25 text-[#FAF4EB]'
-                  : 'bg-[#ECE4DA] text-[#5F4E49]'
+                  ? 'bg-[#8C211A] text-[#FAF4EB] shadow-sm'
+                  : 'border border-[#E6DDD3] bg-[#F3ECE2] text-[#352622] hover:bg-[#F3ECE4]'
               }`}
             >
-              {totalDishCount}
-            </span>
-          </button>
-
-          {categoriesWithCounts.map((cat) => {
-            const active =
-              !isAllItemsActive && selectedCategories.includes(cat.name);
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => handleCategoryPillClick(cat.name)}
-                aria-pressed={active}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[13.5px] font-medium transition ${
-                  active
-                    ? 'bg-[#8C211A] text-[#FAF4EB] shadow-sm'
-                    : 'border border-[#E6DDD3] bg-[#F3ECE2] text-[#352622] hover:bg-[#F3ECE4]'
+              <span>All Items</span>
+              <span
+                className={`rounded-md px-1.5 py-0.5 text-[12px] font-semibold ${
+                  isAllItemsActive
+                    ? 'bg-black/25 text-[#FAF4EB]'
+                    : 'bg-[#ECE4DA] text-[#5F4E49]'
                 }`}
               >
-                {categoryMultiSelect && active && (
-                  <Check className="h-3.5 w-3.5 shrink-0 text-[#FAF4EB]" strokeWidth={2.5} />
-                )}
-                <span>{cat.name}</span>
-                <span
-                  className={`rounded-md px-1.5 py-0.5 text-[12px] font-semibold ${
+                {totalDishCount}
+              </span>
+            </button>
+
+            {categoriesWithCounts.map((cat) => {
+              const active =
+                !isAllItemsActive && selectedCategories.includes(cat.name);
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleCategoryPillClick(cat.name)}
+                  aria-pressed={active}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[13.5px] font-medium transition ${
                     active
-                      ? 'bg-black/25 text-[#FAF4EB]'
-                      : 'bg-[#ECE4DA] text-[#5F4E49]'
+                      ? 'bg-[#8C211A] text-[#FAF4EB] shadow-sm'
+                      : 'border border-[#E6DDD3] bg-[#F3ECE2] text-[#352622] hover:bg-[#F3ECE4]'
                   }`}
                 >
-                  {cat.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  {categoryMultiSelect && active && (
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#FAF4EB]" strokeWidth={2.5} />
+                  )}
+                  <span>{cat.name}</span>
+                  <span
+                    className={`rounded-md px-1.5 py-0.5 text-[12px] font-semibold ${
+                      active
+                        ? 'bg-black/25 text-[#FAF4EB]'
+                        : 'bg-[#ECE4DA] text-[#5F4E49]'
+                    }`}
+                  >
+                    {cat.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-        <button
-          type="button"
-          onClick={() => scrollCategories(1)}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] text-[#6D5D56] transition hover:bg-[#F1E9E0]"
-          aria-label="Scroll categories right"
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
-
-        {/* All 21 Categories Dropdown with Multi-select & Exclude support */}
-        <div className="relative" ref={catDropdownRef}>
           <button
             type="button"
-            onClick={() => setCatDropdownOpen((prev) => !prev)}
-            className={`inline-flex h-8 items-center gap-2 rounded-xl border px-3 text-[13px] font-medium transition ${
-              !isAllItemsActive
-                ? 'border-[#8C211A]/50 bg-[#FDF5F4] text-[#8C211A]'
-                : 'border-[#E6DDD3] bg-[#F3ECE2] text-[#2E201C] hover:bg-[#F2EAE0]'
-            }`}
+            onClick={() => scrollCategories(1)}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E6DDD3] bg-[#F3ECE2] text-[#6D5D56] transition hover:bg-[#F1E9E0]"
+            aria-label="Scroll categories right"
           >
-            <ListFilter className="h-3.5 w-3.5 shrink-0" />
-            <span className="max-w-[165px] truncate">{dropdownButtonLabel}</span>
-            <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-75" />
+            <ChevronRight className="h-4 w-4" />
           </button>
+        </div>
 
-          {catDropdownOpen && (
-            <div className="absolute right-0 z-30 mt-2 w-80 rounded-2xl border border-[#E6DDD3] bg-[#FBF6EE] shadow-xl overflow-hidden">
+        {/* All 21 Categories Dropdown + Category Multi-select */}
+        <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end">
+          <div className="relative" ref={catDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setCatDropdownOpen((prev) => !prev)}
+              className={`inline-flex h-8.5 items-center gap-2 rounded-xl border px-3 text-[13px] font-medium transition ${
+                !isAllItemsActive
+                  ? 'border-[#8C211A]/50 bg-[#FDF5F4] text-[#8C211A]'
+                  : 'border-[#E6DDD3] bg-[#F3ECE2] text-[#2E201C] hover:bg-[#F2EAE0]'
+              }`}
+            >
+              <ListFilter className="h-3.5 w-3.5 shrink-0" />
+              <span className="max-w-[165px] truncate">{dropdownButtonLabel}</span>
+              <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-75" />
+            </button>
+
+            {catDropdownOpen && (
+              <div className="absolute left-0 z-30 mt-2 w-[min(20rem,calc(100vw-3rem))] overflow-hidden rounded-2xl border border-[#E6DDD3] bg-[#FBF6EE] shadow-xl md:right-0 md:left-auto md:w-80">
               {/* Sticky header inside dropdown: Search + Multi-select checkbox */}
               <div className="border-b border-[#EFE9E2] bg-[#FAF7F4] p-2.5 space-y-2">
                 <div className="relative">
@@ -482,32 +485,35 @@ export default function FilterPanel({
           )}
         </div>
 
-        {/* Category Multi-select checkbox toggle */}
-        <label
-          title="Enable selecting multiple categories"
-          className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-1.5 text-[13px] font-medium transition select-none ${
-            categoryMultiSelect
-              ? 'border-[#8C211A] bg-[#FDF5F4] text-[#8C211A]'
-              : 'border-[#E6DDD3] bg-[#F3ECE2] text-[#2E201C] hover:bg-[#F2EAE0]'
-          }`}
-        >
-          <input
-            type="checkbox"
-            checked={categoryMultiSelect}
-            onChange={(e) => onToggleCategoryMultiSelect(e.target.checked)}
-            className="h-3.5 w-3.5 rounded border-[#C8B9AA] accent-[#8C211A]"
-          />
-          <span>Multi-select</span>
-        </label>
+          {/* Category Multi-select checkbox toggle */}
+          <label
+            title="Enable selecting multiple categories"
+            className={`inline-flex h-8.5 shrink-0 cursor-pointer items-center gap-2 rounded-xl border px-3 text-[13px] font-medium transition select-none ${
+              categoryMultiSelect
+                ? 'border-[#8C211A] bg-[#FDF5F4] text-[#8C211A]'
+                : 'border-[#E6DDD3] bg-[#F3ECE2] text-[#2E201C] hover:bg-[#F2EAE0]'
+            }`}
+          >
+            <input
+              type="checkbox"
+              checked={categoryMultiSelect}
+              onChange={(e) => onToggleCategoryMultiSelect(e.target.checked)}
+              className="h-3.5 w-3.5 rounded border-[#C8B9AA] accent-[#8C211A]"
+            />
+            <span>Multi-select</span>
+          </label>
+        </div>
       </div>
 
       {/* Row 3: Active Filter Summary Bar with Clear All Filters centered on right */}
       <div className="flex flex-col gap-3 rounded-xl border border-[#EDE5DC] bg-[#F3ECE2] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-wrap items-center gap-2 text-[13px]">
-          <div className="flex items-center gap-1.5 text-[#33231F]">
-            <Filter className="h-3.5 w-3.5 text-[#7A6963]" />
-            <span className="font-semibold">Showing {filteredCount} dishes</span>
-            <span className="text-[#7E6D67]">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[#33231F]">
+            <Filter className="h-3.5 w-3.5 shrink-0 text-[#7A6963]" />
+            <span className="font-semibold whitespace-nowrap">
+              Showing {filteredCount} dishes
+            </span>
+            <span className="text-[#7E6D67] whitespace-nowrap">
               (Filtered from {totalDishCount} total)
             </span>
           </div>
@@ -683,7 +689,7 @@ export default function FilterPanel({
           <button
             type="button"
             onClick={onClearAllFilters}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E8C8C5] bg-[#F9ECEB] px-3 py-1.5 text-[13px] font-semibold text-[#8B2620] transition hover:bg-[#F3DFDD]"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#E8C8C5] bg-[#F9ECEB] px-3 py-1.5 text-[13px] font-semibold text-[#8B2620] transition hover:bg-[#F3DFDD] sm:w-auto"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Clear All Filters</span>

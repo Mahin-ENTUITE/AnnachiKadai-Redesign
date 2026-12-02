@@ -100,7 +100,6 @@ export const INITIAL_NOTIFICATIONS = [
 const HERO_DISHES = [
   {
     id: 'dish-001',
-    code: 'SOU-01',
     name: 'Rasam (Heritage Pepper Broth)',
     subtitle: 'Hot Cup',
     section: 'Soup',
@@ -118,7 +117,6 @@ const HERO_DISHES = [
   },
   {
     id: 'dish-002',
-    code: 'VGS-01',
     name: 'Chilly Idly Fusion Crunch',
     subtitle: 'Signature',
     section: 'Veg Starters',
@@ -136,7 +134,6 @@ const HERO_DISHES = [
   },
   {
     id: 'dish-003',
-    code: 'NVS-01',
     name: 'Chettinad Kozhi Sukka (Spiced Dry)',
     subtitle: 'Spicy Level 3',
     section: 'Non-Veg Starters',
@@ -154,7 +151,6 @@ const HERO_DISHES = [
   },
   {
     id: 'dish-004',
-    code: 'PAR-01',
     name: 'Pottalam (Kizhi) Parotta',
     subtitle: 'Banana Leaf Wrap',
     section: 'Parotta Lovers',
@@ -162,7 +158,7 @@ const HERO_DISHES = [
     dietary: 'Non-Veg',
     priceInr: 220.0,
     priceUsd: 12.5,
-    status: 'Hidden (Sold Out)',
+    status: 'Out of Stock',
     outOfStock: true,
     image: '/images/kizhi-parotta.jpg',
     ingredients: 'Flaky maida parotta, chicken salna, roasted egg, banana leaf steam parcel',
@@ -172,7 +168,6 @@ const HERO_DISHES = [
   },
   {
     id: 'dish-005',
-    code: 'THL-01',
     name: 'Vaazhai Ilai Virundhu (Full Royal Feast)',
     subtitle: 'Grand Dine-in Only',
     section: 'Thali (Meals)',
@@ -387,15 +382,12 @@ function buildAllDishes() {
 
   for (const cat of INITIAL_CATEGORIES) {
     const templates = CATEGORY_DISH_TEMPLATES[cat.name] || [];
-    templates.forEach((tpl, i) => {
+    templates.forEach((tpl) => {
       const [name, subtitle, portion, dietary, priceInr, priceUsd, imgKey] = tpl;
-      const numStr = String(i + (HERO_DISHES.some((h) => h.section === cat.name) ? 2 : 1)).padStart(2, '0');
-      const code = `${cat.codePrefix}-${numStr}`;
       const isSoldOut = SOLD_OUT_NAMES.has(name);
 
       dishes.push({
         id: `dish-${String(idx).padStart(3, '0')}`,
-        code,
         name,
         subtitle,
         section: cat.name,
@@ -403,7 +395,7 @@ function buildAllDishes() {
         dietary,
         priceInr,
         priceUsd,
-        status: isSoldOut ? 'Hidden (Sold Out)' : 'Active on Menu',
+        status: isSoldOut ? 'Out of Stock' : 'Active on Menu',
         outOfStock: isSoldOut,
         image: `/images/${imgKey}.jpg`,
         ingredients: `${cat.description}, curry leaves, roasted Chettinad spices, cold-pressed oil`,

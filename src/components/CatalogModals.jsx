@@ -165,11 +165,10 @@ export function DishFormModal({ isOpen, initialDish, categories, onClose, onSave
     onSave({
       ...initialDish,
       ...form,
-      code: initialDish?.code || '',
       subtitle: initialDish?.subtitle || '',
       priceUsd: parseFloat(form.priceUsd) || 0,
       pricingOptions: sortedPricing,
-      outOfStock: form.status === 'Hidden (Sold Out)',
+      outOfStock: form.status === 'Out of Stock',
       menus: initialDish?.menus || ['Dining Menu', 'Takeaway Menu', 'Delivery Menu'],
       channels: initialDish?.channels || ['POS Counter', 'Swiggy / Zomato', 'QR Table Order'],
     });
@@ -294,7 +293,7 @@ export function DishFormModal({ isOpen, initialDish, categories, onClose, onSave
                 className="h-10 w-full rounded-xl border border-[#E5DCD2] bg-[#F3ECE2] px-3 focus:border-[#8C211A] focus:bg-[#FBF6EE] focus:outline-none"
               >
                 <option value="Active on Menu">Active on Menu</option>
-                <option value="Hidden (Sold Out)">Hidden (Sold Out)</option>
+                <option value="Out of Stock">Out of Stock</option>
               </select>
             </div>
           </div>
@@ -1105,11 +1104,6 @@ export function DishDetailModal({ dish, onClose, onEdit, onToggleVisibility }) {
             <X className="h-4 w-4" />
           </button>
           <div className="absolute bottom-3 left-4 flex items-center gap-2">
-            {dish.code && (
-              <span className="rounded-lg bg-black/70 px-2.5 py-1 font-mono text-[12px] font-semibold text-[#FAF4EB] backdrop-blur-sm">
-                {dish.code}
-              </span>
-            )}
             <span className="rounded-lg bg-[#FBF6EE]/95 px-2.5 py-1 text-[12px] font-semibold text-[#231512]">
               {dish.section}
             </span>
@@ -1170,7 +1164,7 @@ export function DishDetailModal({ dish, onClose, onEdit, onToggleVisibility }) {
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
                 isActive
                   ? 'bg-[#D8F5E5] text-[#116944]'
-                  : 'bg-[#ECE7E2] text-[#5C4D48]'
+                  : 'bg-[#FEF3C7] text-[#92400E]'
               }`}
             >
               {isActive ? (

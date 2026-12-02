@@ -30,19 +30,19 @@ export default function TopBar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 flex h-[62px] w-full items-center justify-between border-b border-[#E2D7CA] bg-[#FBF6EE]/95 px-4 backdrop-blur-sm sm:px-7">
+    <header className="sticky top-0 z-30 flex h-[62px] w-full items-center justify-between gap-2 border-b border-[#E2D7CA] bg-[#FBF6EE]/95 px-3 backdrop-blur-sm sm:px-7">
       {/* Left: Mobile toggle + POS Terminal Active Pill */}
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#DFD3C5] bg-[#F3ECE2] text-[#3B2A26] hover:bg-[#EAE1D6] lg:hidden"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DFD3C5] bg-[#F3ECE2] text-[#3B2A26] hover:bg-[#EAE1D6] lg:hidden"
           aria-label="Open navigation menu"
         >
           <MenuIcon className="h-4 w-4" />
         </button>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#DFD3C5] bg-[#F4EDE3] px-3.5 py-1.5 text-[13px] font-medium text-[#3A2B27] shadow-[0_1px_2px_rgba(31,20,17,0.03)]">
+        <div className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#DFD3C5] bg-[#F4EDE3] px-3.5 py-1.5 text-[13px] font-medium text-[#3A2B27] shadow-[0_1px_2px_rgba(31,20,17,0.03)] md:inline-flex">
           <span className="h-2 w-2 rounded-full bg-emerald-500" />
           <Store className="h-3.5 w-3.5 text-[#6D5B55]" />
           <span>POS Terminal Active</span>
@@ -50,24 +50,28 @@ export default function TopBar({
       </div>
 
       {/* Right: Branch Switcher + Notifications + User Profile */}
-      <div className="flex items-center gap-3 sm:gap-4">
+      <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-4">
         {/* Branch selector */}
         <div className="relative" ref={branchRef}>
           <button
             type="button"
             onClick={() => setBranchOpen((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E5DCD2] bg-[#F3ECE2] px-3 py-1.5 text-[13.5px] transition hover:border-[#D4C5B6] hover:bg-[#F5EFE8]"
+            className="inline-flex max-w-[185px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E5DCD2] bg-[#F3ECE2] px-2.5 py-1.5 text-[13.5px] transition hover:border-[#D4C5B6] hover:bg-[#F5EFE8] sm:max-w-none sm:gap-2 sm:px-3"
           >
-            <Store className="h-3.5 w-3.5 text-[#8C211A]" />
+            <span
+              className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 md:hidden"
+              title="POS Terminal Active"
+            />
+            <Store className="hidden h-3.5 w-3.5 shrink-0 text-[#8C211A] sm:inline-block" />
             <span className="hidden font-semibold text-[#231512] sm:inline">
               {selectedBranch.brand}
             </span>
-            <span className="text-[#5F4F4A]">{selectedBranch.location}</span>
-            <ChevronDown className="h-3.5 w-3.5 text-[#7E6E68]" />
+            <span className="truncate text-[#5F4F4A]">{selectedBranch.location}</span>
+            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#7E6E68]" />
           </button>
 
           {branchOpen && (
-            <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-[#DFD3C5] bg-[#FBF6EE] p-1.5 shadow-xl">
+            <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[#DFD3C5] bg-[#FBF6EE] p-1.5 shadow-xl">
               <div className="px-3 py-1.5 text-[11px] font-semibold tracking-wider text-[#8C7A74] uppercase">
                 Switch Outlet Terminal
               </div>
@@ -118,7 +122,7 @@ export default function TopBar({
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-[#DFD3C5] bg-[#FBF6EE] p-3 shadow-xl">
+            <div className="absolute -right-11 mt-2 w-80 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[#DFD3C5] bg-[#FBF6EE] p-3 shadow-xl sm:right-0">
               <div className="mb-2 flex items-center justify-between px-1">
                 <span className="text-[13.5px] font-bold text-[#221512]">
                   Kitchen &amp; POS Alerts

@@ -50,7 +50,7 @@ export default function TableToolbar({
         </button>
 
         {advOpen && (
-          <div className="absolute left-0 z-30 mt-2 w-72 rounded-2xl border border-[#E6DDD3] bg-[#FBF6EE] p-4 shadow-xl space-y-3.5">
+          <div className="absolute left-0 z-30 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E6DDD3] bg-[#FBF6EE] p-4 shadow-xl space-y-3.5">
             <div>
               <div className="mb-1.5 text-[12px] font-semibold tracking-wider text-[#7A6963] uppercase">
                 Dietary Preference
@@ -78,7 +78,7 @@ export default function TableToolbar({
                 Catalog State
               </div>
               <div className="flex flex-col gap-1">
-                {['All', 'Active on Menu', 'Hidden (Sold Out)'].map((opt) => (
+                {['All', 'Active on Menu', 'Out of Stock'].map((opt) => (
                   <button
                     key={opt}
                     type="button"
@@ -133,7 +133,7 @@ export default function TableToolbar({
         </button>
 
         {colsOpen && (
-          <div className="absolute left-0 z-30 mt-2 w-56 rounded-2xl border border-[#E6DDD3] bg-[#FBF6EE] p-2 shadow-xl">
+          <div className="absolute right-0 z-30 mt-2 w-56 rounded-2xl border border-[#E6DDD3] bg-[#FBF6EE] p-2 shadow-xl sm:right-auto sm:left-0">
             <div className="px-2.5 py-1.5 text-[11.5px] font-semibold tracking-wider text-[#7E6D67] uppercase">
               Toggle Table Columns
             </div>
